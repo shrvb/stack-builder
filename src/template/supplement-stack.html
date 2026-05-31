@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplement Stack Cheatsheet — Shravan 2026</title>
+<link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+<style>
+:root {
+  --bg:      oklch(99% 0.002 240);
+  --surface: oklch(100% 0 0);
+  --fg:      oklch(18% 0.012 250);
+  --muted:   oklch(54% 0.012 250);
+  --border:  oklch(92% 0.005 250);
+  --accent:  oklch(58% 0.18 255);
+
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+  --font-body:    -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+
+  --radius: 8px;
+  --row-alt: oklch(97.5% 0.002 240);
+}
+
+body.dark {
+  --bg:      oklch(12% 0.008 250);
+  --surface: oklch(16% 0.008 250);
+  --fg:      oklch(88% 0.004 250);
+  --muted:   oklch(54% 0.006 250);
+  --border:  oklch(28% 0.006 250);
+  --accent:  oklch(68% 0.16 255);
+  --row-alt: oklch(18% 0.006 250);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  padding: 32px 36px;
+  max-width: 960px;
+  margin: 0 auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.doc-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  line-height: 1.2;
+}
+.doc-subtitle {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 2px;
+  letter-spacing: 0.03em;
+}
+.food-icon { display: inline-flex; align-items: center; vertical-align: middle; color: var(--accent); }
+.food-icon .hgi-stroke { font-size: 18px; }
+.food-icon + .food-icon { margin-left: 1px; }
+.doc-rule {
+  border: none;
+  border-top: 0.5px solid var(--border);
+  margin: 14px 0 18px;
+}
+
+.section { margin-bottom: 18px; }
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.sec-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--fg);
+  text-transform: uppercase;
+}
+
+.fuel-note {
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.fuel-label {
+  display: inline-block;
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #fff;
+  background: var(--accent);
+  padding: 2px 8px;
+  border-radius: 0 0 4px 0;
+  line-height: 1.5;
+}
+.fuel-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.fuel-seg {
+  padding: 8px 4px 7px;
+  text-align: center;
+  font-size: 9px;
+  line-height: 1.3;
+  position: relative;
+}
+.fuel-seg + .fuel-seg::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 0.5px;
+  background: var(--border);
+}
+.fuel-seg__dur {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.fuel-seg__val {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.fuel-note__foot {
+  font-size: 9px;
+  color: var(--muted);
+  line-height: 1.5;
+  padding: 5px 12px;
+}
+
+.hydra-note {
+  margin-top: 6px;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.hydra-label {
+  display: inline-block;
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #fff;
+  background: var(--accent);
+  padding: 2px 8px;
+  border-radius: 0 0 4px 0;
+  line-height: 1.5;
+}
+.hydra-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.hydra-seg {
+  padding: 6px 4px 5px;
+  text-align: center;
+  font-size: 9px;
+  line-height: 1.3;
+  position: relative;
+}
+.hydra-seg + .hydra-seg::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 0.5px;
+  background: var(--border);
+}
+.hydra-seg__dur {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  margin-bottom: 1px;
+}
+.hydra-seg__val {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hydra-note__foot {
+  font-size: 9px;
+  color: var(--muted);
+  line-height: 1.5;
+  padding: 4px 12px;
+}
+
+.note-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.note-row > * { flex: 1; margin-top: 0; }
+
+.table-wrap {
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  font-feature-settings: 'tnum' 1;
+}
+thead th {
+  background: oklch(97% 0.002 240);
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: left;
+  padding: 6px 8px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 0.5px solid var(--border);
+}
+td {
+  padding: 6px 8px;
+  color: var(--fg);
+  border-bottom: 0.5px solid var(--border);
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: var(--row-alt); }
+td.bold { font-weight: 600; color: var(--fg); font-size: 10.5px; }
+td.bold-lg { font-weight: 600; color: var(--fg); font-size: 11px; }
+td.center, th.center { text-align: center; }
+td.nowrap { white-space: nowrap; overflow: visible; }
+td.dose { font-variant-numeric: tabular-nums; }
+td.dose strong { color: var(--accent); font-weight: 600; }
+
+
+
+.tag {
+  display: inline-block;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 4px;
+  text-transform: uppercase;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+.tag-daily { background: oklch(93% 0.02 255); color: oklch(40% 0.08 255); }
+.tag-weekly { background: oklch(93% 0.02 170); color: oklch(38% 0.08 170); }
+.tag-race { background: oklch(93% 0.04 60); color: oklch(42% 0.10 60); }
+.tag-fuel { background: oklch(93% 0.03 30); color: oklch(42% 0.10 30); }
+.tag-hydration { background: oklch(93% 0.03 200); color: oklch(38% 0.08 200); }
+
+body.dark .tag-daily { background: oklch(25% 0.04 255); color: oklch(68% 0.06 255); }
+body.dark .tag-weekly { background: oklch(25% 0.04 170); color: oklch(65% 0.06 170); }
+body.dark .tag-race { background: oklch(28% 0.06 60); color: oklch(72% 0.08 60); }
+body.dark .tag-fuel { background: oklch(28% 0.06 30); color: oklch(72% 0.08 30); }
+body.dark .tag-hydration { background: oklch(25% 0.05 200); color: oklch(65% 0.06 200); }
+
+
+
+.day-grid {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+}
+.day-grid .day-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.day-grid .sq {
+  width: 6px; height: 6px;
+  background: var(--fg);
+  border-radius: 0.5px;
+  flex-shrink: 0;
+}
+.day-grid .sq.off {
+  background: oklch(90% 0.004 240);
+  border: 0.5px solid var(--border);
+}
+.day-grid .dl {
+  font-size: 4px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1;
+}
+.day-grid .dl.on { color: var(--fg); }
+
+/* ── Inline-letter frequency squares (table cells) ── */
+td .day-grid .sq {
+  width: 14px; height: 14px;
+  background: var(--fg);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7px;
+  font-weight: 600;
+  color: var(--surface);
+  line-height: 1;
+  flex-shrink: 0;
+}
+td .day-grid .sq.off {
+  background: oklch(90% 0.004 240);
+  border: 0.5px solid var(--border);
+  color: transparent;
+}
+
+td.shade { background: transparent; }
+
+
+
+body.dark td .day-grid .sq { color: var(--bg); }
+body.dark td .day-grid .sq.off { background: oklch(28% 0.005 250); border-color: oklch(35% 0.005 250); }
+body.dark .day-grid .dl.on { color: oklch(88% 0.004 250); }
+body.dark thead th { background: oklch(22% 0.005 250); }
+
+
+
+@media screen and (max-width: 520px) {
+  body { padding: 16px; }
+
+}
+
+@media print {
+  body { padding: 10mm 12mm; max-width: 100%; background: #fff; }
+  body.dark { --bg: #fff; --surface: #fff; --fg: #111; --muted: #666; --border: #ddd; --accent: #2563eb; --row-alt: #f7f7f7; }
+  body.dark .table-wrap { border-color: #ddd; }
+  body.dark thead th { background: #f2f2f2; }
+  body.dark tr:nth-child(even) td { background: #f7f7f7; }
+  body.dark td { border-bottom-color: #ddd; }
+
+  body.dark .tag-daily { background: #dbeafe; color: #1d4ed8; }
+  body.dark .tag-weekly { background: #d1fae5; color: #047857; }
+  body.dark .tag-race { background: #fef3c7; color: #b45309; }
+  body.dark .tag-fuel { background: #fef3c7; color: #b45309; }
+  body.dark .tag-hydration { background: #cffafe; color: #0e7490; }
+
+  .doc-title { font-size: 20px; }
+
+  .table-wrap { break-inside: avoid; }
+
+  @page { size: A4; margin: 10mm 12mm; }
+}
+</style>
+</head>
+<body>
+
+
+
+<div class="doc-title">Supplement Stack Cheatsheet</div>
+<div class="doc-subtitle">Shravan · 2026</div>
+<hr class="doc-rule">
+
+<!-- ══ 01 DAILY SUPPLEMENTS ═════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <span class="sec-label">Supplements</span>
+  </div>
+  
+  <div class="table-wrap">
+    <table>
+      <colgroup>
+        <col style="width:38%"><col style="width:15%"><col style="width:19%"><col style="width:28%">
+      </colgroup>
+      <thead>
+        <tr><th>Supplement</th><th>When</th><th>Frequency</th><th>Dose</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold">MuscleBlaze Biozyme Gold Whey</td>
+          <td>Post Workout</td>
+          <td class="shade center">
+            <div class="day-grid" style="justify-content:center">
+              <div class="sq">M</div>
+              <div class="sq">T</div>
+              <div class="sq">W</div>
+              <div class="sq">T</div>
+              <div class="sq">F</div>
+              <div class="sq">S</div>
+              <div class="sq">S</div>
+            </div>
+          </td>
+          <td class="dose">As Needed → <strong>120–140g</strong>/day</td>
+        </tr>
+        <tr>
+          <td class="bold">Wellcore Creatine Monohydrate</td>
+          <td>With Whey</td>
+          <td class="shade center">
+            <div class="day-grid" style="justify-content:center">
+              <div class="sq">M</div>
+              <div class="sq">T</div>
+              <div class="sq">W</div>
+              <div class="sq">T</div>
+              <div class="sq">F</div>
+              <div class="sq">S</div>
+              <div class="sq">S</div>
+            </div>
+          </td>
+          <td class="dose"><strong>4-6g</strong></td>
+        </tr>
+        <tr>
+          <td class="bold">Unived Elite Hydration Mix</td>
+           <td>During Workout</td>
+           <td class="shade center">—</td>
+           <td class="dose">2 scoop per 500ml</td>
+         </tr>
+         <tr>
+            <td class="bold">Unived Gel</td>
+           <td>During Workout</td>
+           <td class="shade center">—</td>
+           <td class="dose">As Needed</td>
+        </tr>
+        <tr>
+          <td class="bold">Unived Ovegha Omega-3</td>
+          <td>With Lunch</td>
+          <td class="shade center">
+            <div class="day-grid" style="justify-content:center">
+              <div class="sq">M</div>
+              <div class="sq">T</div>
+              <div class="sq">W</div>
+              <div class="sq">T</div>
+              <div class="sq">F</div>
+              <div class="sq">S</div>
+              <div class="sq">S</div>
+            </div>
+          </td>
+           <td class="dose">As Per Label</td>
+         </tr>
+         <tr>
+           <td class="bold">Magnesium Bisglycinate</td>
+           <td>Before Bed</td>
+          <td class="shade center">
+            <div class="day-grid" style="justify-content:center">
+              <div class="sq">M</div>
+              <div class="sq">T</div>
+              <div class="sq">W</div>
+              <div class="sq">T</div>
+              <div class="sq">F</div>
+              <div class="sq">S</div>
+              <div class="sq">S</div>
+            </div>
+          </td>
+          <td class="dose"><strong>1 Capsule</strong></td>
+        </tr>
+        <tr>
+          <td class="bold">Vitamin B12</td>
+          <td>With Breakfast</td>
+          <td class="shade center">
+            <div class="day-grid" style="justify-content:center">
+              <div class="sq">M</div>
+              <div class="sq off"></div>
+              <div class="sq">W</div>
+              <div class="sq off"></div>
+              <div class="sq">F</div>
+              <div class="sq off"></div>
+              <div class="sq off"></div>
+            </div>
+          </td>
+          <td class="dose"><strong>1000</strong> mcg</td>
+        </tr>
+        <tr>
+          <td class="bold">Vitamin D3</td>
+          <td>With Lunch</td>
+          <td class="shade center">
+            <div class="day-grid" style="justify-content:center">
+              <div class="sq">M</div>
+              <div class="sq off"></div>
+              <div class="sq off"></div>
+              <div class="sq off"></div>
+              <div class="sq off"></div>
+              <div class="sq off"></div>
+              <div class="sq off"></div>
+            </div>
+          </td>
+          <td class="dose"><strong>60,000</strong> IU · 8 weeks</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ 02 RUN DAY ═══════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <span class="sec-label">Run Day</span>
+  </div>
+
+
+  <div class="table-wrap">
+    <table>
+      <colgroup>
+        <col style="width:22%"><col style="width:24%"><col style="width:28%"><col style="width:26%">
+      </colgroup>
+      <thead>
+        <tr><th>Run Type</th><th>Before</th><th>During</th><th>After</th></tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td class="bold">Easy &lt;60 min</td>
+            <td><span class="food-icon"><i class="hgi-stroke hgi-banana"></i></span> / <span class="food-icon"><i class="hgi-stroke hgi-dates"></i></span></td>
+            <td>Water (If Needed)</td>
+            <td>Whey + Light Meal</td>
+          </tr>
+          <tr>
+            <td class="bold">Moderate 60–90 min</td>
+            <td><span class="food-icon"><i class="hgi-stroke hgi-banana"></i></span> / <span class="food-icon"><i class="hgi-stroke hgi-dates"></i></span> + <span class="food-icon"><i class="hgi-stroke hgi-bread-04"></i></span> & <span class="food-icon"><i class="hgi-stroke hgi-honey-01"></i></span></td>
+            <td>Water + Hydration Mix</td>
+            <td>Whey + Balanced Meal</td>
+          </tr>
+          <tr>
+            <td class="bold">Long 90–150 min</td>
+            <td><span class="food-icon"><i class="hgi-stroke hgi-banana"></i></span> / <span class="food-icon"><i class="hgi-stroke hgi-dates"></i></span> + <span class="food-icon"><i class="hgi-stroke hgi-bread-04"></i></span> & <span class="food-icon"><i class="hgi-stroke hgi-honey-01"></i></span></td>
+            <td>Hydration Mix + Gels (40-60g carbs/hr)</td>
+            <td>Whey + Carb-Dense Meal</td>
+          </tr>
+          <tr>
+            <td class="bold">Very Long 150–210 min</td>
+            <td><span class="food-icon"><i class="hgi-stroke hgi-banana"></i></span> + <span class="food-icon"><i class="hgi-stroke hgi-dates"></i></span> + <span class="food-icon"><i class="hgi-stroke hgi-bread-04"></i></span> <span class="sep">&amp;</span> <span class="food-icon"><i class="hgi-stroke hgi-honey-01"></i></span></td>
+            <td>Hydration Mix + Gels (60-75g carbs/hr)</td>
+            <td>Whey + Carb-Dense Meal</td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note-row">
+
+    <div class="fuel-note">
+      <div class="fuel-label">Carb Fueling</div>
+      <div class="fuel-bar">
+        <div class="fuel-seg"><span class="fuel-seg__dur">&lt;60 min run</span><span class="fuel-seg__val">—</span></div>
+        <div class="fuel-seg"><span class="fuel-seg__dur">60–90 min run</span><span class="fuel-seg__val">20–40g</span></div>
+        <div class="fuel-seg"><span class="fuel-seg__dur">90–150 min run</span><span class="fuel-seg__val">40–60g</span></div>
+        <div class="fuel-seg"><span class="fuel-seg__dur">150+ min run</span><span class="fuel-seg__val">60–75g</span></div>
+      </div>
+    </div>
+
+    <div class="hydra-note">
+      <div class="hydra-label">Hydration</div>
+      <div class="hydra-bar">
+        <div class="hydra-seg"><span class="hydra-seg__dur">&lt;60 min</span><span class="hydra-seg__val">400–600 ml</span></div>
+        <div class="hydra-seg"><span class="hydra-seg__dur">60–90 min</span><span class="hydra-seg__val">600–800 ml</span></div>
+        <div class="hydra-seg"><span class="hydra-seg__dur">90–150 min</span><span class="hydra-seg__val">800–1000 ml</span></div>
+        <div class="hydra-seg"><span class="hydra-seg__dur">150+ min</span><span class="hydra-seg__val">1000–1200 ml</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ 03 SWIM ══════════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <span class="sec-label">Swim</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <colgroup>
+        <col style="width:22%"><col style="width:24%"><col style="width:30%"><col style="width:24%">
+      </colgroup>
+      <thead>
+        <tr><th>Swim Type</th><th>Before</th><th>During</th><th>After</th></tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td class="bold">Easy &lt;45 min</td>
+            <td><span class="food-icon"><i class="hgi-stroke hgi-banana"></i></span> / <span class="food-icon"><i class="hgi-stroke hgi-dates"></i></span></td>
+            <td>Water (If Needed)</td>
+            <td>Whey</td>
+          </tr>
+          <tr>
+            <td class="bold">Training 45–90 min</td>
+            <td><span class="food-icon"><i class="hgi-stroke hgi-banana"></i></span> / <span class="food-icon"><i class="hgi-stroke hgi-dates"></i></span> + <span class="food-icon"><i class="hgi-stroke hgi-bread-04"></i></span> & <span class="food-icon"><i class="hgi-stroke hgi-honey-01"></i></span></td>
+            <td>Water + Hydration Mix</td>
+            <td>Whey + Balanced Meal</td>
+          </tr>
+          <tr>
+            <td class="bold">Open Water &gt;90 min</td>
+            <td><span class="food-icon"><i class="hgi-stroke hgi-banana"></i></span> / <span class="food-icon"><i class="hgi-stroke hgi-dates"></i></span> + <span class="food-icon"><i class="hgi-stroke hgi-bread-04"></i></span> & <span class="food-icon"><i class="hgi-stroke hgi-honey-01"></i></span></td>
+            <td>Hydration Mix + Gels (40-60g carbs/hr)</td>
+            <td>Whey + Carb-Dense Meal</td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ 04 FOOD CHEATSHEET ══════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <span class="sec-label">Food Cheatsheet</span>
+  </div>
+
+  <div class="table-wrap" style="margin-bottom:20px">
+    <table>
+      <colgroup>
+        <col style="width:30%">
+        <col style="width:8%">
+        <col style="width:8%">
+        <col style="width:8%">
+        <col style="width:8%">
+        <col style="width:38%">
+      </colgroup>
+      <thead>
+        <tr><th>Protein Focused (serving)</th><th class="center">P</th><th class="center">C</th><th class="center">F</th><th class="center">Cal</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="bold">Soya chunks (50g dry)</td><td class="center tnum">26</td><td class="center tnum">17</td><td class="center tnum">0.3</td><td class="center tnum bold">173</td><td class="note">Complete plant protein</td></tr>
+        <tr><td class="bold">Paneer (100g)</td><td class="center tnum">18</td><td class="center tnum">1</td><td class="center tnum">20</td><td class="center tnum bold">265</td><td class="note">Muscle repair, high sat fat</td></tr>
+        <tr><td class="bold">Greek yogurt (200g)</td><td class="center tnum">16</td><td class="center tnum">8</td><td class="center tnum">2</td><td class="center tnum bold">118</td><td class="note">Probiotic, great snack</td></tr>
+        <tr><td class="bold">Tofu firm (150g)</td><td class="center tnum">12</td><td class="center tnum">3</td><td class="center tnum">7</td><td class="center tnum bold">114</td><td class="note">Low cal, versatile</td></tr>
+        <tr><td class="bold">Buffalo milk (250ml)</td><td class="center tnum">11</td><td class="center tnum">13</td><td class="center tnum">16</td><td class="center tnum bold">243</td><td class="note">High calcium, protein</td></tr>
+        <tr><td class="bold">Pumpkin seeds (30g)</td><td class="center tnum">9</td><td class="center tnum">4</td><td class="center tnum">15</td><td class="center tnum bold">180</td><td class="note">Zinc, magnesium, snack</td></tr>
+        <tr><td class="bold">Curd (200g)</td><td class="center tnum">6</td><td class="center tnum">9</td><td class="center tnum">8</td><td class="center tnum bold">130</td><td class="note">Gut health, probiotic</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <colgroup>
+        <col style="width:30%">
+        <col style="width:8%">
+        <col style="width:8%">
+        <col style="width:8%">
+        <col style="width:8%">
+        <col style="width:38%">
+      </colgroup>
+      <thead>
+        <tr><th>Carb Focused (serving)</th><th class="center">P</th><th class="center">C</th><th class="center">F</th><th class="center">Cal</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="bold">White rice (200g cooked)</td><td class="center tnum">5</td><td class="center tnum">56</td><td class="center tnum">0.6</td><td class="center tnum bold">260</td><td class="note">Main carb source</td></tr>
+        <tr><td class="bold">Chickpeas (200g boiled)</td><td class="center tnum">18</td><td class="center tnum">55</td><td class="center tnum">5</td><td class="center tnum bold">328</td><td class="note">Fiber + iron</td></tr>
+        <tr><td class="bold">Oats rolled (50g dry)</td><td class="center tnum">7</td><td class="center tnum">34</td><td class="center tnum">4</td><td class="center tnum bold">193</td><td class="note">Slow release energy</td></tr>
+        <tr><td class="bold">Sweet potato (150g)</td><td class="center tnum">3</td><td class="center tnum">32</td><td class="center tnum">0.1</td><td class="center tnum bold">134</td><td class="note">Vit A + fiber</td></tr>
+        <tr><td class="bold">Chapati (1 med, 40g)</td><td class="center tnum">5</td><td class="center tnum">22</td><td class="center tnum">0.5</td><td class="center tnum bold">110</td><td class="note">Daily staple, whole wheat</td></tr>
+        <tr><td class="bold">Moong dal (100g cooked)</td><td class="center tnum">8</td><td class="center tnum">20</td><td class="center tnum">0.4</td><td class="center tnum bold">116</td><td class="note">Easy to digest</td></tr>
+        <tr><td class="bold">Beetroot (100g)</td><td class="center tnum">2</td><td class="center tnum">10</td><td class="center tnum">0.2</td><td class="center tnum bold">43</td><td class="note">Nitrates, stamina</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="footer">Personal use only · Update as stacks evolve</div>
+
+<script>
+document.body.classList.add('dark');
+</script>
+
+</body>
+</html>
