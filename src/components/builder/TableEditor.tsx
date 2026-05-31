@@ -84,7 +84,7 @@ export function TableEditor({ section }: { section: Section }) {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <div className="border border-border rounded-lg overflow-hidden bg-surface">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-[11px]">
@@ -104,15 +104,14 @@ export function TableEditor({ section }: { section: Section }) {
                     {sortedCols.map((col) => (
                       <th
                         key={col.id}
-                        className="relative group bg-surface-raised font-medium text-[10px] uppercase tracking-wider text-muted border-b border-border px-2 py-2 text-left select-none"
+                        className="relative group bg-surface-raised font-medium text-[9px] uppercase tracking-wider text-muted border-b border-border px-3 py-3 text-left select-none"
                       >
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2">
                           <GripVertical size={12} className="opacity-0 group-hover:opacity-100 cursor-grab" />
                           <span className="flex-1 truncate">{col.label}</span>
-                          <span className="text-[8px] text-muted/60 font-normal">{col.type}</span>
                           <button
                             onClick={() => removeColumn(section.id, col.id)}
-                            className="opacity-0 group-hover:opacity-100 text-muted hover:text-red-500"
+                            className="opacity-0 group-hover:opacity-100 text-muted/60 hover:text-red-500"
                           >
                             <Trash2 size={11} />
                           </button>
@@ -148,30 +147,30 @@ export function TableEditor({ section }: { section: Section }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-3">
         <button
           onClick={() => addRow(section.id)}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted hover:text-fg bg-surface-raised hover:bg-border rounded-md transition-colors"
+          className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-muted hover:text-fg bg-surface-raised hover:bg-border rounded-md transition-colors"
         >
-          <Plus size={13} /> Add Row
+          <Plus size={14} /> Add Row
         </button>
 
         <div className="relative">
           <button
             onClick={() => setShowColTypeMenu(!showColTypeMenu)}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-accent hover:text-accent/80 bg-accent/10 rounded-md transition-colors"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-accent hover:text-accent/80 bg-accent/10 rounded-md transition-colors"
           >
-            <Plus size={13} /> Add Column
+            <Plus size={14} /> Add Column
           </button>
           {showColTypeMenu && (
             <>
               <div className="fixed inset-0 z-40" onClick={() => setShowColTypeMenu(false)} />
-              <div className="absolute left-0 bottom-full mb-1 z-50 bg-surface border border-border rounded-lg shadow-lg py-1 min-w-[150px]">
+              <div className="absolute left-0 bottom-full mb-1 z-50 bg-surface border border-border rounded-lg shadow-lg py-1 min-w-[160px]">
                 {(['text', 'day-grid', 'dose', 'tag', 'number', 'notes'] as ColumnType[]).map((type) => (
                   <button
                     key={type}
                     onClick={() => addColType(type)}
-                    className="w-full text-left flex items-center gap-2 px-3 py-1.5 text-sm hover:bg-surface-raised transition-colors"
+                    className="w-full text-left flex items-center gap-3 px-4 py-2 text-base hover:bg-surface-raised transition-colors"
                   >
                     <span className="w-2 h-2 rounded-full bg-accent" />
                     <span className="capitalize">{type.replace('-', ' ')}</span>
@@ -205,7 +204,7 @@ function SortableRow({ row, rowIdx, sortedCols, sectionId }: {
 
   return (
     <tr ref={setNodeRef} style={style} className="group/row hover:bg-surface-raised/30 transition-colors">
-      <td className="border-b border-border px-1">
+      <td className="px-3 py-4">
         <div className="flex flex-col items-center gap-0.5">
           <button
             {...attributes}
@@ -218,7 +217,7 @@ function SortableRow({ row, rowIdx, sortedCols, sectionId }: {
         </div>
       </td>
       {sortedCols.map((col) => (
-        <td key={col.id} className="border-b border-border px-1 py-1">
+        <td key={col.id} className="px-3 py-4">
           <CellRenderer
             column={col}
             value={row.cells[col.key]}
@@ -226,7 +225,7 @@ function SortableRow({ row, rowIdx, sortedCols, sectionId }: {
           />
         </td>
       ))}
-      <td className="border-b border-border px-1">
+      <td className="px-3 py-4">
         <div className="flex flex-col gap-0.5 opacity-0 group-hover/row:opacity-100 transition-opacity">
           <button
             onClick={() => duplicateRow(sectionId, row.id)}

@@ -47,14 +47,14 @@ function TextCell({ value, onChange }: { value: string; onChange: (v: string) =>
       onChange={(e) => onChange(e.target.value)}
       onBlur={() => setEditing(false)}
       onKeyDown={(e) => e.key === 'Enter' && setEditing(false)}
-      className="w-full bg-transparent border-b border-accent outline-none text-[11px] font-medium px-1 py-0.5"
+      className="w-full bg-transparent border-b border-accent outline-none text-[11px] font-medium px-2 py-1"
     />
   ) : (
     <div
       onClick={() => setEditing(true)}
-      className="text-[11px] font-medium px-1 py-0.5 cursor-text min-h-[22px] flex items-center truncate hover:bg-accent/5 rounded"
+      className="text-[11px] font-medium px-2 py-1 cursor-text min-h-[24px] flex items-center truncate hover:bg-accent/5 rounded"
     >
-      {value || <span className="text-muted/40 italic">Click to edit</span>}
+      {value || <span className="text-muted/40 italic">Enter text</span>}
     </div>
   )
 }
@@ -69,7 +69,7 @@ function DayGridCell({ value, onChange }: { value: DayGridValue | undefined; onC
   }
 
   return (
-    <div className="flex gap-0.5 justify-center py-0.5">
+    <div className="flex gap-0.5 justify-center py-1">
       {DAYS.map((day, i) => (
         <button
           key={i}
@@ -88,7 +88,7 @@ function DoseCell({ value, onChange }: { value: CellValue['dose']; onChange: (v:
   const [editing, setEditing] = useState(false)
 
   return (
-    <div className="flex items-center gap-1 px-1">
+    <div className="flex items-center gap-1.5 px-2 py-1">
       {editing ? (
         <>
           <input
@@ -98,12 +98,12 @@ function DoseCell({ value, onChange }: { value: CellValue['dose']; onChange: (v:
             onChange={(e) => onChange({ ...dose, amount: e.target.value })}
             onBlur={() => setEditing(false)}
             onKeyDown={(e) => e.key === 'Enter' && setEditing(false)}
-            className="w-16 bg-transparent border-b border-accent outline-none text-[11px] font-semibold text-accent px-0.5"
+            className="w-20 bg-transparent border-b border-accent outline-none text-[11px] font-semibold text-accent px-1"
           />
           <select
             value={dose.unit}
             onChange={(e) => onChange({ ...dose, unit: e.target.value as typeof dose.unit })}
-            className="text-[9px] bg-surface-raised border border-border rounded px-1 py-0.5 text-muted"
+            className="text-[10px] bg-surface-raised border border-border rounded px-1 py-0.5 text-muted"
           >
             {UNITS.map((u) => (
               <option key={u} value={u}>{u}</option>
@@ -113,7 +113,7 @@ function DoseCell({ value, onChange }: { value: CellValue['dose']; onChange: (v:
       ) : (
         <div
           onClick={() => setEditing(true)}
-          className="text-[11px] font-semibold text-accent cursor-text min-h-[22px] flex items-center"
+          className="text-[11px] font-semibold text-accent cursor-text min-h-[24px] flex items-center"
         >
           {dose.amount ? (
             <>
